@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HouseWorld — Xalqaro Ko‘chmas Mulk Platformasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="responsive.css" />
+</head>
+<body>
+  <!-- Yuklanish ekrani -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-brand">
+        <i class="fa-solid fa-building-columns"></i>
+        <span>House<strong>World</strong></span>
+      </div>
+      <div class="preloader-bar"><span></span></div>
+      <p>Xalqaro ko‘chmas mulk bazasi yuklanmoqda...</p>
+    </div>
+  </div>
+
+  <!-- Yuqori navigatsiya paneli -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand-logo" aria-label="HouseWorld Bosh sahifa">
+        <span class="logo-mark"><i class="fa-solid fa-compass-drafting"></i></span>
+        <span class="logo-text">House<strong>World</strong></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Asosiy menyu">
+        <a href="#home" class="nav-link active">Bosh sahifa</a>
+        <a href="#catalog" class="nav-link">Uylar</a>
+        <a href="#countries" class="nav-link">Davlatlar</a>
+        <a href="#collections" class="nav-link">Tanlovlar</a>
+        <a href="#about" class="nav-link">Biz haqimizda</a>
+        <a href="#contact" class="nav-link">Aloqa</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="icon-btn" id="favoritesBtn" title="Sevimlilar" aria-label="Sevimli uylar">
+          <i class="fa-regular fa-heart"></i>
+          <span class="badge" id="favCount">0</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="cartBtn" title="Savatcha" aria-label="Savatcha">
+          <i class="fa-solid fa-bag-shopping"></i>
+          <span class="badge" id="cartCount">0</span>
+        </button>
+
+        <button type="button" class="icon-btn theme-toggle" id="themeToggle" title="Tun / Kun rejimi" aria-label="Tun va kun rejimini almashtirish">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+
+        <button type="button" class="btn btn-primary btn-sm auth-trigger" id="openAuthBtn">
+          <i class="fa-regular fa-user"></i>
+          <span id="authBtnText">Ro‘yxatdan o‘tish</span>
+        </button>
+
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Menyuni ochish" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero & Avtomatik Carousel -->
+    <section class="hero-section" id="home">
+      <div class="hero-carousel" id="heroCarousel">
+        <div class="carousel-track" id="carouselTrack"></div>
+
+        <button type="button" class="carousel-arrow prev" id="prevSlide" aria-label="Oldingi slayd">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <button type="button" class="carousel-arrow next" id="nextSlide" aria-label="Keyingi slayd">
+          <i class="fa-solid fa-chevron-right"></i>
+        </button>
+
+        <div class="carousel-dots" id="carouselDots" role="tablist" aria-label="Slayd indikatorlari"></div>
+      </div>
+
+      <!-- Tezkor qidiruv va filter paneli -->
+      <div class="container hero-search-wrapper">
+        <form class="search-panel glass-card" id="quickSearchForm">
+          <div class="search-field">
+            <label for="searchName"><i class="fa-solid fa-magnifying-glass"></i> Uy nomi yoki kalit so‘z</label>
+            <input type="text" id="searchName" placeholder="Masalan: Sky Penthouse, Villa, Loft..." />
+          </div>
+
+          <div class="search-field">
+            <label for="filterCountry"><i class="fa-solid fa-earth-americas"></i> Davlat (26+)</label>
+            <select id="filterCountry">
+              <option value="all">Barcha davlatlar</option>
+            </select>
+          </div>
+
+          <div class="search-field">
+            <label for="filterCity"><i class="fa-solid fa-city"></i> Shahar</label>
+            <select id="filterCity">
+              <option value="all">Barcha shaharlar</option>
+            </select>
+          </div>
+
+          <div class="search-field">
+            <label for="filterType"><i class="fa-solid fa-house-chimney"></i> Uy turi</label>
+            <select id="filterType">
+              <option value="all">Barcha turlar</option>
+            </select>
+          </div>
+
+          <div class="search-actions">
+            <button type="submit" class="btn btn-primary">
+              <i class="fa-solid fa-sliders"></i> Qidirish
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Statistika chizig‘i -->
+    <section class="stats-strip reveal">
+      <div class="container stats-grid">
+        <div class="stat-item">
+          <strong id="totalCatalogStat">180+</strong>
+          <span>Faol uy va rezidensiyalar</span>
+        </div>
+        <div class="stat-item">
+          <strong>26</strong>
+          <span>Xalqaro davlatlar</span>
+        </div>
+        <div class="stat-item">
+          <strong>98.4%</strong>
+          <span>Mijozlar mamnuniyati</span>
+        </div>
+        <div class="stat-item">
+          <strong>24/7</strong>
+          <span>Yuridik va konsyerj qo‘llovi</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Katalog va kengaytirilgan filterlar -->
+    <section class="catalog-section section-padding" id="catalog">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag"><i class="fa-solid fa-gem"></i> Global Ko‘chmas Mulk Bazasi</span>
+          <h2 class="section-title">Tanlangan Uy-Joylar Katalogi</h2>
+          <p class="section-subtitle">
+            Dunyoning 26 davlatidagi zamonaviy ko‘p qavatli domlar, penthauslar, villalar, kottejlar va kvartiralarni solishtiring.
+          </p>
+        </div>
+
+        <!-- Batafsil filterlar -->
+        <div class="advanced-filters glass-card reveal">
+          <div class="filter-row">
+            <div class="filter-group">
+              <label for="filterDeal">Bitim turi</label>
+              <select id="filterDeal">
+                <option value="all">Sotuv va Ijara</option>
+                <option value="Sotiladi">Sotiladi</option>
+                <option value="Ijaraga beriladi">Ijaraga beriladi</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterRooms">Xonalar soni</label>
+              <select id="filterRooms">
+                <option value="all">Istalgan xona</option>
+                <option value="1">1 xonali</option>
+                <option value="2">2 xonali</option>
+                <option value="3">3 xonali</option>
+                <option value="4">4 xonali</option>
+                <option value="5+">5+ xonali</option>
+              </select>
+            </div>
+
+            <div class="filter-group">
+              <label for="filterSort">Narx bo‘yicha saralash</label>
+              <select id="filterSort">
+                <option value="default">Tavsiya etilgan</option>
+                <option value="price-asc">Eng arzon narxdan</option>
+                <option value="price-desc">Eng qimmat narxdan</option>
+              </select>
+            </div>
+
+            <div class="filter-group filter-reset-wrap">
+              <button type="button" class="btn btn-outline" id="resetFiltersBtn">
+                <i class="fa-solid fa-rotate-left"></i> Tozalash
+              </button>
+            </div>
+          </div>
+
+          <div class="catalog-meta-bar">
+            <p id="resultsCountText"><strong>180</strong> ta uy topildi</p>
+            <div class="quick-deal-pills">
+              <button type="button" class="pill-btn active" data-deal="all">Barchasi</button>
+              <button type="button" class="pill-btn" data-deal="Sotiladi">Sotuvdagilar</button>
+              <button type="button" class="pill-btn" data-deal="Ijaraga beriladi">Ijaradagilar</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Kartalar gridi -->
+        <div class="properties-grid" id="propertiesGrid"></div>
+
+        <!-- Sahifalash tugmalari -->
+        <div class="pagination-bar" id="paginationBar"></div>
+      </div>
+    </section>
+
+    <!-- Maxsus to‘plamlar: Mashhur, Eng ko‘p sotilgan, Premium, Yangi -->
+    <section class="collections-section section-padding alt-surface" id="collections">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag"><i class="fa-solid fa-crown"></i> Kuratorlik To‘plamlari</span>
+          <h2 class="section-title">Maxsus Tanlangan Uylar</h2>
+          <p class="section-subtitle">
+            Eng mashhur, eng ko‘p sotilgan, premium darajadagi va bazaga yaqinda qo‘shilgan uylar.
+          </p>
+        </div>
+
+        <div class="collection-tabs reveal" role="tablist">
+          <button type="button" class="collection-tab active" data-collection="popular">
+            <i class="fa-solid fa-fire"></i> Eng mashhur uylar
+          </button>
+          <button type="button" class="collection-tab" data-collection="bestseller">
+            <i class="fa-solid fa-award"></i> Eng ko‘p sotilgan uylar
+          </button>
+          <button type="button" class="collection-tab" data-collection="premium">
+            <i class="fa-solid fa-gem"></i> Premium uylar
+          </button>
+          <button type="button" class="collection-tab" data-collection="new">
+            <i class="fa-solid fa-sparkles"></i> Yangi qo‘shilgan uylar
+          </button>
+        </div>
+
+        <div class="properties-grid compact-grid" id="collectionsGrid"></div>
+      </div>
+    </section>
+
+    <!-- 26+ Davlatlar bo‘limi -->
+    <section class="countries-section section-padding" id="countries">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag"><i class="fa-solid fa-globe"></i> Xalqaro Geografiya</span>
+          <h2 class="section-title">26+ Davlat Bo‘yicha Uy-Joylar</h2>
+          <p class="section-subtitle">
+            Istalgan davlatni tanlang va shu mamlakatdagi eng sara ko‘chmas mulk obyektlarini ko‘ring.
+          </p>
+        </div>
+
+        <div class="countries-grid reveal" id="countriesGrid"></div>
+      </div>
+    </section>
+
+    <!-- Biz haqimizda -->
+    <section class="about-section section-padding alt-surface" id="about">
+      <div class="container about-grid">
+        <div class="about-visual reveal">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80" alt="HouseWorld zamonaviy arxitekturasi" class="about-main-img" />
+          <div class="about-floating-card glass-card">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div>
+              <strong>100% Tekshirilgan Mulklar</strong>
+              <span>Xalqaro huquqiy va kadastr auditi</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="about-content reveal">
+          <span class="section-tag"><i class="fa-solid fa-building"></i> Biz Haqimizda</span>
+          <h2 class="section-title left-align">HouseWorld — Chegarasiz Ko‘chmas Mulk Standarti</h2>
+          <p>
+            <strong>HouseWorld</strong> xalqaro miqyosda xaridorlar, investorlar va ijara izlovchilarni ishonchli developerlar hamda sertifikatlangan mulk egalari bilan bog‘laydi. Toshkentdan Dubaygacha, Londondan Tokiogacha har bir obyekt sifat, joylashuv va hujjatlar bo‘yicha tekshiriladi.
+          </p>
+
+          <div class="about-features">
+            <div class="about-feature-item">
+              <i class="fa-solid fa-check-circle"></i>
+              <div>
+                <h4>Shaffof narxlar va to‘g‘ridan-to‘g‘ri bitimlar</h4>
+                <p>Yashirin komissiyalarsiz aniq sotuv va oylik ijara shartlari.</p>
+              </div>
+            </div>
+            <div class="about-feature-item">
+              <i class="fa-solid fa-check-circle"></i>
+              <div>
+                <h4>Masofaviy video-tur va huquqiy hamrohlik</h4>
+                <p>Dunoning istalgan nuqtasidan turib uyni ko‘ring va rasmiylashtiring.</p>
+              </div>
+            </div>
+            <div class="about-feature-item">
+              <i class="fa-solid fa-check-circle"></i>
+              <div>
+                <h4>Investitsion tahlil va daromadlilik hisobi</h4>
+                <p>Har bir hudud bo‘yicha ijara daromadi va o‘sish ko‘rsatkichlari.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mijozlar fikrlari -->
+    <section class="testimonials-section section-padding" id="testimonials">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag"><i class="fa-solid fa-quote-left"></i> Mijozlar Tajribasi</span>
+          <h2 class="section-title">Mijozlarimiz Fikrlari</h2>
+          <p class="section-subtitle">
+            HouseWorld orqali o‘z orzusidagi uy yoki investitsion obyektini topgan mijozlar taassurotlari.
+          </p>
+        </div>
+
+        <div class="testimonials-grid reveal">
+          <article class="testimonial-card glass-card">
+            <div class="stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-text">
+              “Toshkent va Dubaydagi penthauslarni bitta platformada solishtirish juda qulay ekan. Hujjatlar va ko‘rik jarayoni eng yuqori darajada tashkil etildi.”
+            </p>
+            <div class="client-info">
+              <div class="client-avatar">A</div>
+              <div>
+                <strong>Azizbek Karimov</strong>
+                <span>Tadbirkor • Toshkent / Dubay</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card glass-card">
+            <div class="stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-text">
+              “Germaniyada o‘qish va ishlash uchun zamonaviy kvartirani tez topdik. Filterlar aniq ishlaydi, rasmlar va maydon ma’lumotlari to‘liq mos keldi.”
+            </p>
+            <div class="client-info">
+              <div class="client-avatar">M</div>
+              <div>
+                <strong>Madina Rustamova</strong>
+                <span>Arxitektor • Myunxen</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="testimonial-card glass-card">
+            <div class="stars">
+              <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+            </div>
+            <p class="testimonial-text">
+              “Oilaviy villa tanlashda savatcha va sevimlilar ro‘yxati juda qo‘l keldi. Maslahatchilar har bir savolga tez va professional javob berishdi.”
+            </p>
+            <div class="client-info">
+              <div class="client-avatar">J</div>
+              <div>
+                <strong>Javohir Tursunov</strong>
+                <span>Investor • London / Istanbul</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Aloqa formasi -->
+    <section class="contact-section section-padding alt-surface" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <span class="section-tag"><i class="fa-solid fa-headset"></i> Biz Bilan Bog‘laning</span>
+          <h2 class="section-title left-align">Shaxsiy Maslahat Oling</h2>
+          <p>
+            Uy sotib olish, ijaraga berish yoki xorijiy ko‘chmas mulkka sarmoya kiritish bo‘yicha savollaringiz bormi? Bizga yozing — mutaxassislarimiz tez orada bog‘lanishadi.
+          </p>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <i class="fa-solid fa-location-dot"></i>
+              <div>
+                <strong>Bosh ofis</strong>
+                <span>Amir Temur shoh ko‘chasi 107B, Toshkent</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-phone"></i>
+              <div>
+                <strong>Telefon</strong>
+                <span>+998 71 200 45 67</span>
+              </div>
+            </div>
+            <div class="contact-item">
+              <i class="fa-solid fa-envelope"></i>
+              <div>
+                <strong>Elektron pochta</strong>
+                <span>concierge@houseworld.global</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form glass-card reveal" id="contactForm" novalidate>
+          <h3>Xabar yuborish</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="contactName">Ismingiz</label>
+              <input type="text" id="contactName" placeholder="Ismingizni kiriting" required />
+              <small class="error-msg"></small>
+            </div>
+            <div class="form-group">
+              <label for="contactEmail">Email manzil</label>
+              <input type="email" id="contactEmail" placeholder="name@example.com" required />
+              <small class="error-msg"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="contactSubject">Mavzu</label>
+            <input type="text" id="contactSubject" placeholder="Masalan: Penthaus sotib olish yoki ijara" required />
+            <small class="error-msg"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="contactMessage">Xabar</label>
+            <textarea id="contactMessage" rows="4" placeholder="Qaysi davlat, shahar yoki uy turi sizni qiziqtiradi?" required></textarea>
+            <small class="error-msg"></small>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">
+            <i class="fa-solid fa-paper-plane"></i> Xabarni yuborish
+          </button>
+          <div class="form-success" id="contactSuccess" hidden></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand-logo">
+          <span class="logo-mark"><i class="fa-solid fa-compass-drafting"></i></span>
+          <span class="logo-text">House<strong>World</strong></span>
+        </a>
+        <p>
+          Zamonaviy arxitektura, ishonchli huquqiy kafolat va 26+ davlatdagi eng sara uy-joylar bir makonda.
+        </p>
+        <div class="social-links">
+          <a href="#" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Navigatsiya</h4>
+        <a href="#home">Bosh sahifa</a>
+        <a href="#catalog">Uylar katalogi</a>
+        <a href="#countries">Davlatlar</a>
+        <a href="#about">Biz haqimizda</a>
+        <a href="#contact">Aloqa</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Uy turlari</h4>
+        <a href="#catalog" data-quick-type="Hashamatli penthouse uylar">Penthouse uylar</a>
+        <a href="#catalog" data-quick-type="Villalar">Villalar</a>
+        <a href="#catalog" data-quick-type="Kottejlar">Kottejlar</a>
+        <a href="#catalog" data-quick-type="Zamonaviy ko‘p qavatli domlar">Ko‘p qavatli domlar</a>
+        <a href="#catalog" data-quick-type="Studiya kvartiralar">Studiyalar</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Aloqa va Ofis</h4>
+        <p><i class="fa-solid fa-location-dot"></i> Toshkent, Amir Temur 107B</p>
+        <p><i class="fa-solid fa-phone"></i> +998 71 200 45 67</p>
+        <p><i class="fa-solid fa-envelope"></i> concierge@houseworld.global</p>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© <span id="currentYear">2026</span> HouseWorld. Barcha huquqlar himoyalangan.</p>
+      <p>Xalqaro ko‘chmas mulk va ijara platformasi</p>
+    </div>
+  </footer>
+
+  <!-- Batafsil ma'lumot modali -->
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <button type="button" class="modal-close" data-close-modal="detailModal" aria-label="Yopish">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div id="detailModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Savatcha modali -->
+  <div class="modal-backdrop" id="cartModal" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+      <button type="button" class="modal-close" data-close-modal="cartModal" aria-label="Yopish">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-bag-shopping"></i> Tanlangan Uylar Savatchasi</h3>
+        <p>Savatchadagi obyektlarni ko‘rib chiqing yoki buyurtma rasmiylashtiring.</p>
+      </div>
+      <div class="cart-items-list" id="cartItemsList"></div>
+      <div class="cart-footer" id="cartFooter"></div>
+    </div>
+  </div>
+
+  <!-- Sevimlilar modali -->
+  <div class="modal-backdrop" id="favoritesModal" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+      <button type="button" class="modal-close" data-close-modal="favoritesModal" aria-label="Yopish">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-heart"></i> Sevimli Uy-Joylar</h3>
+        <p>Siz saqlab qo‘ygan eng ma’qul uylar ro‘yxati.</p>
+      </div>
+      <div class="favorites-list" id="favoritesList"></div>
+    </div>
+  </div>
+
+  <!-- Ro‘yxatdan o‘tish va Kirish modali -->
+  <div class="modal-backdrop" id="authModal" aria-hidden="true">
+    <div class="modal-dialog modal-sm">
+      <button type="button" class="modal-close" data-close-modal="authModal" aria-label="Yopish">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Ro'yxatdan o'tish formasi -->
+      <div id="registerView">
+        <div class="modal-header">
+          <h3>Ro‘yxatdan o‘tish</h3>
+          <p>HouseWorld akkauntini yarating va shaxsiy imkoniyatlardan foydalaning.</p>
+        </div>
+
+        <form id="registerForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regFirstName">Ism</label>
+              <input type="text" id="regFirstName" placeholder="Masalan: Sardor" required />
+              <small class="error-msg"></small>
+            </div>
+            <div class="form-group">
+              <label for="regLastName">Familiya</label>
+              <input type="text" id="regLastName" placeholder="Masalan: Alimov" required />
+              <small class="error-msg"></small>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="regEmail">Email</label>
+            <input type="email" id="regEmail" placeholder="sardor@example.com" required />
+            <small class="error-msg"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="regPhone">Telefon raqami</label>
+            <input type="tel" id="regPhone" placeholder="+998 90 123 45 67" required />
+            <small class="error-msg"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="regPassword">Parol</label>
+            <input type="password" id="regPassword" placeholder="Kamida 6 ta belgi" required />
+            <small class="error-msg"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="regConfirmPassword">Parolni tasdiqlash</label>
+            <input type="password" id="regConfirmPassword" placeholder="Parolni qayta kiriting" required />
+            <small class="error-msg"></small>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Ro‘yxatdan o‘tish</button>
+          <div class="form-success" id="registerSuccess" hidden></div>
+        </form>
+
+        <div class="auth-switch">
+          Allaqachon akkauntingiz bormi?
+          <button type="button" class="link-btn" id="switchToLoginBtn">Kirish oynasiga o‘tish</button>
+        </div>
+      </div>
+
+      <!-- Kirish formasi -->
+      <div id="loginView" hidden>
+        <div class="modal-header">
+          <h3>Hisobga kirish</h3>
+          <p>Email va parolingizni kiriting.</p>
+        </div>
+
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" placeholder="sardor@example.com" required />
+            <small class="error-msg"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="loginPassword">Parol</label>
+            <input type="password" id="loginPassword" placeholder="Parolingizni kiriting" required />
+            <small class="error-msg"></small>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-full">Kirish</button>
+          <div class="form-success" id="loginSuccess" hidden></div>
+        </form>
+
+        <div class="auth-switch">
+          Yangi foydalanuvchimisiz?
+          <button type="button" class="link-btn" id="switchToRegisterBtn">Ro‘yxatdan o‘tishga qaytish</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast bildirishnoma -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
